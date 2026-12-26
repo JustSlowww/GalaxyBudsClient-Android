@@ -71,6 +71,8 @@ Download the Android mobile version here (paid):
   </a>
 </p>
 
+> **Android sideload builds:** Standalone arm64 APKs for personal use are published in the [Releases](https://github.com/JustSlowww/GalaxyBudsClient-Android/releases) section of this repository. See [GalaxyBudsClient.Android/README.md](GalaxyBudsClient.Android/README.md) for build instructions, Android limitations and verification notes.
+
 ### Flatpak
 
 Universal binary packages for all Linux distributions. Autostart can be enabled in the app under Settings > Launch on boot. To set it up manually instead, use `flatpak run me.timschneeberger.GalaxyBudsClient /StartMinimized` to launch the app silently during startup.

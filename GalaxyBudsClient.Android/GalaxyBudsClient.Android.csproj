@@ -6,12 +6,21 @@
     <TargetFramework>net11.0-android37.0</TargetFramework>
     <TargetFrameworkVersion>v17.0</TargetFrameworkVersion>
     <!-- android-x86 dropped: .NET 11 CoreCLR runtime only supports arm/arm64/x64 -->
-    <RuntimeIdentifiers>android-arm;android-arm64;android-x64</RuntimeIdentifiers>
+    <!-- Pass -p:AndroidArm64Only=true to publish a smaller, Pixel/modern-phone-only APK. -->
+    <RuntimeIdentifiers Condition="'$(AndroidArm64Only)' == 'true'">android-arm64</RuntimeIdentifiers>
+    <RuntimeIdentifiers Condition="'$(AndroidArm64Only)' != 'true'">android-arm;android-arm64;android-x64</RuntimeIdentifiers>
     
     <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
     <Nullable>enable</Nullable>
     <AndroidPackageFormats>apk;aab</AndroidPackageFormats>
     <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+    <!--
+      Always embed managed assemblies in the APK. Debug builds otherwise default to Fast Deployment,
+      producing an APK without managed assemblies that crashes at startup when installed manually.
+    -->
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <!-- Full linking trims unused framework code and roughly halves the Release APK size. -->
+    <AndroidLinkMode Condition="'$(Configuration)' == 'Release'">Full</AndroidLinkMode>
     
     <DefineConstants>$(DefineConstants);Android</DefineConstants>
   </PropertyGroup>
