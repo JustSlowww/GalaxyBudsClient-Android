@@ -39,6 +39,7 @@ jobs:
             --configuration Release \
             --framework net11.0-android37.0 \
             -m:1 \
+            -p:NoDemo=true \
             -p:AndroidArm64Only=true \
             -p:AndroidPackageFormats=apk
           APK=$(find GalaxyBudsClient.Android/bin/Release/net11.0-android37.0/publish \
@@ -47,14 +48,14 @@ jobs:
           APK_SIZE=$(stat -c%s "$APK")
           # A standalone APK must contain the embedded assemblies (tens of MB, not a ~16 MB fast-deploy APK).
           test "$APK_SIZE" -gt 40000000
-          cp "$APK" "$RUNNER_TEMP/GalaxyBudsClient-android-arm64.apk"
-          echo "APK_SHA256=$(sha256sum "$RUNNER_TEMP/GalaxyBudsClient-android-arm64.apk" | cut -d' ' -f1)" >> "$GITHUB_ENV"
+          cp "$APK" "$RUNNER_TEMP/GalaxyBudsClient-android-arm64-full.apk"
+          echo "APK_SHA256=$(sha256sum "$RUNNER_TEMP/GalaxyBudsClient-android-arm64-full.apk" | cut -d' ' -f1)" >> "$GITHUB_ENV"
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GalaxyBudsClient-android-arm64
-          path: ${{ runner.temp }}/GalaxyBudsClient-android-arm64.apk
+          name: GalaxyBudsClient-android-arm64-full
+          path: ${{ runner.temp }}/GalaxyBudsClient-android-arm64-full.apk
           if-no-files-found: error
 
       - name: Create GitHub release and upload APK
@@ -66,16 +67,16 @@ jobs:
             echo "Release tag must match vX.Y.Z-android or vX.Y.Z-android.N." >&2
             exit 1
           fi
-          gh release create "$RELEASE_TAG" "$RUNNER_TEMP/GalaxyBudsClient-android-arm64.apk" \
+          gh release create "$RELEASE_TAG" "$RUNNER_TEMP/GalaxyBudsClient-android-arm64-full.apk" \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            --title "GalaxyBudsClient Android ARM64 APK $RELEASE_TAG" \
-            --notes "Standalone Release ARM64 APK built from this repository's source (upstream GalaxyBudsClient).
+            --title "GalaxyBudsClient Android ARM64 Full APK $RELEASE_TAG" \
+            --notes "Standalone Release ARM64 Full-variant APK (NoDemo=true, package id me.timschneeberger.galaxybudsclient) built from this repository's source (upstream GalaxyBudsClient).
 
 Managed assemblies are embedded in the APK (EmbedAssembliesIntoApk=true), full linking is enabled, and the APK is arm64-v8a only.
 
 SHA-256: \`$APK_SHA256\`
 
-Install with \`adb install -r GalaxyBudsClient-android-arm64.apk\` on an Android 7.0+ arm64 device, and grant the Nearby devices / Bluetooth permission when prompted. Close the official Galaxy Buds app before connecting.
+Install with \`adb install -r GalaxyBudsClient-android-arm64-full.apk\` on an Android 7.0+ arm64 device, and grant the Nearby devices / Bluetooth permission when prompted. Close the official Galaxy Buds app before connecting.
 
-See GalaxyBudsClient.Android/README.md for build instructions and known Android limitations."
+Credits and license: based on GalaxyBudsClient by Tim Schneeberger (@thepbone / timschneeb) and contributors, licensed under GPLv3. See GalaxyBudsClient.Android/README.md for build instructions, corresponding source and known Android limitations."
