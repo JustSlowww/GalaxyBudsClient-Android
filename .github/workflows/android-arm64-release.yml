@@ -6,7 +6,7 @@ on:
       release_tag:
         description: Git tag / release tag for the APK
         required: true
-        default: v6.0.0-android.2
+        default: v6.0.0-android-full.2
         type: string
 
 permissions:
@@ -63,8 +63,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
-          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-android(\.[0-9]+)?$ ]]; then
-            echo "Release tag must match vX.Y.Z-android or vX.Y.Z-android.N." >&2
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-android(-full)?(\.[0-9]+)?$ ]]; then
+            echo "Release tag must match vX.Y.Z-android[-full][.N]." >&2
             exit 1
           fi
           gh release create "$RELEASE_TAG" "$RUNNER_TEMP/GalaxyBudsClient-android-arm64-full.apk" \
