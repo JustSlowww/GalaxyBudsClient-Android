@@ -81,6 +81,13 @@ The Android backend is a port of the desktop app; a few desktop-only integration
 - The UI is desktop-first: the breadcrumb/back header can overlap the page title on narrow mobile screens, and some labels are clipped.
 - Earbud connection is a single RFCOMM session owned by this app; the official Galaxy Buds app must not be running/connected at the same time.
 
+## Credits & license
+
+- **Original project:** [GalaxyBudsClient](https://github.com/timschneeb/GalaxyBudsClient) by Tim Schneeberger ([@thepbone](https://github.com/thepbone) / [timschneeb](https://github.com/timschneeb)) and its contributors. The full contributor, translator, service and asset credits are in the root [README.md](../README.md#credits), including the Flaticon/Archival Android icon asset credit.
+- **License:** GPLv3 - the full license text is in [LICENSE](../LICENSE). The app itself keeps the upstream GPLv3 notice during onboarding and in Settings (GPL-3.0 + link to the upstream repository), plus the "unofficial and not affiliated with Samsung" disclaimer.
+- **Fork changes:** this repository is based on upstream commit `b5906c4f` and adds Android build/packaging changes on 2026-12-26 (see "What was broken" above, the docs and the CI workflow). The complete corresponding source for the released `v6.0.0-android.1` APK is this repository at commit `bf8fa433`.
+- **Demo variant:** the released APK is the default upstream **demo** variant (matching its free/demo feature set). The upstream author's paid Google Play full version is a separate build and is not redistributed here; GPLv3 permits charging for distribution and this unofficial build remains under GPLv3.
+
 ## Verified on device
 
 Tested on a Pixel 8 with Galaxy Buds2 using the 51.5 MB Release arm64 APK:
